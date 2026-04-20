@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎂 규연아 생일 축하해 🎉</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: linear-gradient(180deg, #dff4ff 0%, #ffe3f1 55%, #fff7cc 100%);
+    }
+
+    body {
+      position: relative;
+    }
+
+    .confetti {
+      position: absolute;
+      top: -20px;
+      width: 10px;
+      height: 18px;
+      border-radius: 3px;
+      opacity: 0.9;
+      animation: confettiFall linear forwards;
+      z-index: 1;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -140px;
+      width: 70px;
+      height: 90px;
+      border-radius: 50% 50% 45% 45%;
+      z-index: 1;
+      animation: balloonUp linear forwards;
+      box-shadow: inset -8px -10px 0 rgba(255,255,255,0.18);
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 88px;
+      width: 2px;
+      height: 70px;
+      background: rgba(120,120,120,0.45);
+      transform: translateX(-50%);
+    }
+
+    .center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 3;
+    }
+
+    .card {
+      width: min(92vw, 620px);
+      background: rgba(255,255,255,0.72);
+      backdrop-filter: blur(10px);
+      border-radius: 32px;
+      padding: 34px 24px 28px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(255, 120, 170, 0.2);
+      border: 2px solid rgba(255,255,255,0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #fff;
+      color: #ff5d9e;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 18px rgba(255, 93, 158, 0.12);
+    }
+
+    .title {
+      margin: 0;
+      font-size: clamp(30px, 6vw, 56px);
+      line-height: 1.2;
+      font-weight: 900;
+      color: #ff4f95;
+      text-shadow: 0 4px 16px rgba(255, 79, 149, 0.18);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    .subtitle {
+      margin-top: 12px;
+      font-size: clamp(16px, 2.7vw, 22px);
+      line-height: 1.6;
+      color: #6c5a87;
+      font-weight: 700;
+    }
+
+    .cake {
+      font-size: clamp(58px, 10vw, 90px);
+      margin: 12px 0 4px;
+      animation: bounce 1.8s ease-in-out infinite;
+    }
+
+    .message-box {
+      margin-top: 18px;
+      background: rgba(255,255,255,0.7);
+      border-radius: 20px;
+      padding: 16px 18px;
+      color: #7a5279;
+      font-size: clamp(14px, 2.3vw, 18px);
+      line-height: 1.7;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.5);
+    }
+
+    .btn-row {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    .main-btn {
+      background: linear-gradient(135deg, #ff7db4, #ff4f95);
+      color: white;
+      box-shadow: 0 10px 24px rgba(255, 79, 149, 0.28);
+    }
+
+    .sub-btn {
+      background: white;
+      color: #ff4f95;
+      box-shadow: 0 10px 24px rgba(255, 79, 149, 0.1);
+    }
+
+    .floating-text {
+      position: absolute;
+      white-space: nowrap;
+      font-weight: 800;
+      color: #ff5f92;
+      text-shadow: 0 2px 10px rgba(255, 95, 146, 0.18);
+      animation: textFloat linear forwards;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .footer {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255,255,255,0.55);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: #84617a;
+      z-index: 4;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-30px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(520deg); opacity: 0.95; }
+    }
+
+    @keyframes balloonUp {
+      0% { transform: translateY(0) translateX(0); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(-125vh) translateX(24px); opacity: 0; }
+    }
+
+    @keyframes textFloat {
+      0% { transform: translateY(0) scale(0.9); opacity: 0; }
+      15% { opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.08); opacity: 0; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 28px 18px 24px;
+        border-radius: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="center">
+    <div class="card">
+      <div class="badge">🎉 HAPPY BIRTHDAY 🎉</div>
+      <h1 class="title">규연아 생일 축하해🎂💖</h1>
+      <div class="cake">🎂✨🎁</div>
+      <div class="subtitle">오늘 하루 세상에서 제일 행복했으면 좋겠어</div>
+
+      <div class="message-box">
+        규연아 생일 정말 축하해 💕<br>
+        앞으로도 좋은 일만 가득하고,<br>
+        웃는 날이 훨씬 더 많았으면 좋겠어.<br><br>
+        하늘끝부터 땅끝까지 사랑해❤️<br>
+        앞으로 잘 부탁해 내 반쪽❤️
+      </div>
+
+      <div class="btn-row">
+        <button class="main-btn" onclick="partyBurst()">파티 더 하기 🎉</button>
+        <button class="sub-btn" onclick="showLove()">사랑 더 띄우기 💖</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">made for gyuyeon 💌</div>
+
+  <script>
+    const confettiColors = ['#ff7eb6', '#ffd166', '#7bdff2', '#b8f2e6', '#c792ea', '#ff9f68'];
+    const texts = [
+      '생일 축하해🎂',
+      '행복만 가득해✨',
+      '규연아 최고야💖',
+      '사랑해❤️',
+      '오늘의 주인공🎉'
+    ];
+
+    function createConfetti() {
+      const el = document.createElement('div');
+      el.className = 'confetti';
+      el.style.left = Math.random() * window.innerWidth + 'px';
+      el.style.background = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+      el.style.animationDuration = (Math.random() * 2 + 3) + 's';
+      el.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 5500);
+    }
+
+    function createBalloon() {
+      const el = document.createElement('div');
+      el.className = 'balloon';
+      el.style.left = Math.random() * (window.innerWidth - 80) + 'px';
+      el.style.background = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+      el.style.animationDuration = (Math.random() * 4 + 6) + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 11000);
+    }
+
+    function createFloatingText(customText) {
+      const el = document.createElement('div');
+      el.className = 'floating-text';
+      el.textContent = customText || texts[Math.floor(Math.random() * texts.length)];
+      el.style.left = Math.random() * (window.innerWidth - 120) + 'px';
+      el.style.bottom = '-20px';
+      el.style.fontSize = (Math.random() * 18 + 18) + 'px';
+      el.style.animationDuration = (Math.random() * 3 + 4) + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 8000);
+    }
+
+    function partyBurst() {
+      for (let i = 0; i < 40; i++) {
+        setTimeout(createConfetti, i * 70);
+      }
+      for (let i = 0; i < 12; i++) {
+        setTimeout(createBalloon, i * 220);
+      }
+      for (let i = 0; i < 16; i++) {
+        setTimeout(() => createFloatingText('생일 축하해🎂'), i * 120);
+      }
+    }
+
+    function showLove() {
+      for (let i = 0; i < 18; i++) {
+        setTimeout(() => createFloatingText('사랑해❤️'), i * 110);
+      }
+    }
+
+    setInterval(createConfetti, 220);
+    setInterval(createBalloon, 1800);
+    setInterval(createFloatingText, 900);
+
+    for (let i = 0; i < 20; i++) {
+      setTimeout(createConfetti, i * 120);
+    }
+    for (let i = 0; i < 6; i++) {
+      setTimeout(createBalloon, i * 500);
+    }
+  </script>
+</body>
+</html>
